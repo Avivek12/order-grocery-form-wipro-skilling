@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Grocery Order</title>
+
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --primary-hover-color: #2563eb;
+            --primary-focus-ring-color: #93c5fd;
+            --gray-light: #f3f4f6;
+            --gray-medium: #e5e7eb;
+            --gray-dark: #6b7280;
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-light);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            max-width: 42rem;
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            font-weight: bold;
+            text-align: center;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        fieldset {
+            border: 1px solid var(--gray-medium);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); 
+            margin-bottom: 1.5rem;
+        }
+
+        legend {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-medium);
+            padding: 0 0.5rem;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .input-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .grid-col-2 {
+                grid-column: span 2 / span 2;
+            }
+        }
+        
+        .field-row {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-medium);
+            margin-bottom: 0.25rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 0.5rem 1rem;
+            background-color: #f9fafb; /* bg-gray-50 */
+            border: 1px solid var(--gray-medium);
+            border-radius: 0.5rem; /* rounded-lg */
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px var(--primary-focus-ring-color); 
+        }
+        
+        input[type="checkbox"],
+        input[type="radio"] {
+            border-radius: 0.25rem;
+            color: var(--primary-color);
+            accent-color: var(--primary-color);
+        }
+
+        .checkbox-group, .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .checkbox-group p, .radio-group p {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+        }
+
+        .checkbox-label, .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .radio-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .radio-options {
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .button-group {
+                flex-direction: row;
+                justify-content: flex-end;
+            }
+        }
+
+        button {
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem; /* rounded-lg */
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            border: none;
+        }
+        
+        button[type="reset"] {
+            background-color: var(--gray-medium);
+            color: var(--text-medium);
+        }
+        
+        button[type="reset"]:hover {
+            background-color: #d1d5db;
+        }
+
+        button[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--primary-hover-color);
+        }
+
+        button:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 2px var(--primary-focus-ring-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Online Grocery Order</h2>
+        
+        <form action="order.php" method="POST">
+
+            <fieldset>
+                <legend>Customer Details</legend>
+                
+                <div class="input-grid">
+
+                    <div class="field-row">
+                        <label for="full_name">Full Name</label>
+                        <input type="text" id="full_name" name="full_name" required autofocus placeholder="John Doe">
+                    </div>
+
+                    <div class="field-row">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+                    </div>
+
+                    <div class="field-row">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" required placeholder="e.g., 9876543210">
+                    </div>
+
+                    <div class="field-row grid-col-2">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" name="address" required rows="3" placeholder="Enter your full address here"></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Order Details</legend>
+
+                <div class="form-group">
+                    <p>Grocery Items</p>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="items[]" value="rice">
+                            <span>Rice</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="items[]" value="milk">
+                            <span>Milk</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="items[]" value="bread">
+                            <span>Bread</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="items[]" value="eggs">
+                            <span>Eggs</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="items[]" value="sugar">
+                            <span>Sugar</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="input-grid">
+                    <!-- Quantity -->
+                    <div class="field-row">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" name="quantity" min="1" max="10" value="1">
+                    </div>
+
+                    <div class="field-row">
+                        <label for="delivery_date">Delivery Date</label>
+                        <input type="date" id="delivery_date" name="delivery_date" required>
+                    </div>
+
+                    <div class="field-row">
+                        <label for="delivery_time">Preferred Delivery Time</label>
+                        <input type="time" id="delivery_time" name="delivery_time">
+                    </div>
+
+                    <div class="field-row">
+                        <p>Payment Method</p>
+                        <div class="radio-options">
+                            <label class="radio-label">
+                                <input type="radio" name="payment_method" value="cod" checked>
+                                <span>Cash on Delivery</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="payment_method" value="upi">
+                                <span>UPI</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="payment_method" value="card">
+                                <span>Card</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="form-group">
+                <label for="instructions">Special Instructions</label>
+                <textarea id="instructions" name="instructions" rows="3" placeholder="e.g., Leave order at the door, call before delivery."></textarea>
+            </div>
+
+            <div class="form-group checkbox-label">
+                <input type="checkbox" id="confirm" name="confirm" required>
+                <label for="confirm">I confirm my order</label>
+            </div>
+            
+            <div class="button-group">
+                <button type="reset">Reset</button>
+                <button type="submit">Submit Order</button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>
